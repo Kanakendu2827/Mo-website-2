@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mariners Onside</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+          integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Arial Black',Arial,sans-serif;}
+        body{background:#000;color:#fff;}
+        .top-bar{
+            background:linear-gradient(to bottom,#006400,#008000);
+            padding:14px 0;
+            text-align:center;
+            font-size:16px;
+            font-weight:bold;
+        }
+        .top-bar a{
+            color:#fff;
+            margin:0 18px;
+            font-size:24px;
+            text-decoration:none;
+            transition:.3s;
+        }
+        .top-bar a:hover{
+            color:#00ff00;
+            transform:scale(1.2);
+        }
+        .top-bar span{
+            margin-right:20px;
+            color:#fff;
+        }
+
+        header{background:#510400;padding:20px 0;text-align:center;}
+        .logo-container{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;}
+        .logo{
+            width:90px;height:90px;
+            background:url('logo.jpg') center/contain no-repeat;
+            border-radius:50%;
+            box-shadow:0 0 20px rgba(0,255,0,0.6);
+        }
+        .title{
+            font-size:42px;
+            font-weight:900;
+            letter-spacing:2px;
+            color:#fff;
+            text-shadow:0 0 5px rgba(255,255,255,.5),3px 3px 6px #000;
+        }
+
+        nav{
+            background:#111;
+            padding:18px 0;
+            text-align:center;
+        }
+        nav a{
+            color:#fff;
+            margin:0 28px;
+            text-decoration:none;
+            font-size:18px;
+            font-weight:bold;
+            text-transform:uppercase;
+            transition:.3s;
+        }
+        nav a:hover{color:#00ff00;text-shadow:0 0 12px #00ff00;}
+
+        /* CLEAN FIESTA DROPDOWN */
+        .dropdown{
+            display:inline-block;
+            position:relative;
+        }
+        .dropdown > a{
+            display:inline-flex;
+            align-items:center;
+            gap:8px;
+        }
+        .dropdown > a i{
+            transition:transform 0.3s;
+            font-size:16px;
+        }
+        .dropdown-content{
+            display:none;
+            position:absolute;
+            top:100%;
+            left:50%;
+            transform:translateX(-50%);
+            background:rgba(0,0,0,0.98);
+            min-width:240px;
+            border:3px solid #006400;
+            border-radius:12px;
+            overflow:hidden;
+            box-shadow:0 0 40px rgba(0,255,0,0.7);
+            z-index:1000;
+        }
+        .dropdown:hover .dropdown-content,
+        .dropdown.active .dropdown-content{
+            display:block;
+            animation:fadeIn 0.35s ease;
+        }
+        .dropdown.active > a i{transform:rotate(180deg);}
+        .dropdown-content a{
+            display:block;
+            padding:16px 24px;
+            font-size:17px;
+            border-bottom:1px solid rgba(0,255,0,0.3);
+            transition:.3s;
+        }
+        .dropdown-content a:hover{
+            background:#006400;
+            color:#fff;
+            padding-left:34px;
+        }
+        .dropdown-content a:last-child{border:none;}
+
+        @keyframes fadeIn{
+            from{opacity:0;transform:translateX(-50%) translateY(-15px);}
+            to{opacity:1;transform:translateX(-50%) translateY(0);}
+        }
+
+        .hero{
+            position:relative;
+            min-height:65vh;
+            background:url('Mariners Onside.jpg') center/cover no-repeat fixed;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+        }
+        .hero::before{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.4);}
+        .hero h1{
+            font-size:88px;
+            font-weight:900;
+            letter-spacing:6px;
+            text-shadow:0 0 20px #fff,6px 6px 25px #000;
+            z-index:2;
+        }
+
+        .membership-boxes{
+            display:flex;
+            justify-content:center;
+            gap:70px;
+            flex-wrap:wrap;
+            margin-top:50px;
+            padding:0 20px;
+        }
+        .box{
+            background:rgba(0,0,0,0.85);
+            padding:35px;
+            border-radius:12px;
+            width:320px;
+            text-align:center;
+            border:2px solid rgba(0,255,0,0.8);
+            box-shadow:0 0 50px rgba(0,255,0,0.7);
+            transition:.4s;
+        }
+        .box:hover{
+            box-shadow:0 0 70px rgba(0,255,0,1);
+            transform:translateY(-10px) scale(1.03);
+        }
+        .btn{
+            display:block;
+            width:100%;
+            padding:18px;
+            font-size:21px;
+            font-weight:900;
+            border-radius:10px;
+            margin:20px 0;
+            transition:.3s;
+        }
+        .btn-green{background:#008631;color:#fff;}
+        .btn-green:hover{background:#00ff00;color:#000;}
+        .btn-red{background:#8B0000;color:#fff;}
+        .btn-red:hover{background:#ff0000;color:#fff;}
+
+        @media (max-width:768px){
+            .top-bar a{font-size:20px;margin:0 12px;}
+            nav a{margin:0 14px;font-size:16px;}
+            .hero h1{font-size:52px;letter-spacing:3px;}
+            .membership-boxes{flex-direction:column;align-items:center;gap:40px;}
+            .box{width:90%;max-width:350px;}
+            .dropdown-content{
+                left:auto;
+                right:10px;
+                transform:none;
+                min-width:200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR WITH ALL SOCIAL ICONS -->
+    <div class="top-bar">
+        <span>FOLLOW US</span>
+        <a href="https://www.facebook.com/share/17cesvqNoP/" target="_blank" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://twitter.com/MarinersOnside" target="_blank" title="Twitter / X">
+            <i class="fab fa-x-twitter"></i>
+        </a>
+        <a href="https://www.instagram.com/marinersonsideofficial?igsh=MW94ZW03cnVhMnRzbA==" target="_blank" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.youtube.com/@MarinersOnside" target="_blank" title="YouTube">
+            <i class="fab fa-youtube"></i>
+        </a>
+        <a href="https://t.me/MarinersOnside" target="_blank" title="Telegram">
+            <i class="fab fa-telegram-plane"></i>
+        </a>
+        <a href="https://discord.gg/marinersonside" target="_blank" title="Discord">
+            <i class="fab fa-discord"></i>
+        </a>
+    </div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo"></div>
+            <div class="title">MARINERS ONSIDE<br><span style="font-size:28px;">Passion Finds Its Home</span></div>
+        </div>
+    </header>
+
+    <nav>
+        <a href="contact Us.html">CONTACT US</a>
+
+        <div class="dropdown" id="fiesta-dropdown">
+            <a href="fiesta.html">FIESTA <i class="fas fa-caret-down"></i></a>
+            <div class="dropdown-content">
+                <a href="agm.html">AGM</a>
+                <a href="football.html">FOOTBALL FIESTA</a>
+            </div>
+        </div>
+
+        <a href="test.html">TROPHY ROOM</a>
+        <a href="#">STORE</a>
+    </nav>
+
+    <section class="hero">
+        <h1>JOIN US</h1>
+
+        <div class="membership-boxes">
+            <div class="box">
+                <h3>LADY MARINERS</h3>
+                <a href="#" class="btn btn-green">CLICK HERE</a>
+                <p>FREE MEMBERSHIP</p>
+            </div>
+            <div class="box">
+                <h3>GENERAL MEMBERSHIP</h3>
+                <a href="#" class="btn btn-red">CLICK HERE</a>
+                <p>YEARLY ₹149</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile tap support for dropdown -->
+    <script>
+        document.getElementById('fiesta-dropdown').addEventListener('click', function(e){
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                this.classList.toggle('active');
+            }
+        });
+        document.addEventListener('click', function(e){
+            if (window.innerWidth <= 768 && !e.target.closest('#fiesta-dropdown')) {
+                document.getElementById('fiesta-dropdown').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
